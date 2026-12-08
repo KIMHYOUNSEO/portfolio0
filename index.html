@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김현서 Kim Hyounseo — Portfolio</title>
+<meta name="description" content="김현서 / Kim Hyounseo — 회화·설치·영상 작가 포트폴리오">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&family=Noto+Sans+SC:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--y:#F2B800;--y2:#FFF4C2;--y3:#FFFAE3;--w:#fff;--ink:#2b2610;--mute:#7a7255;--red:#c8102e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font-family:"Noto Sans KR","Noto Sans SC",system-ui,-apple-system,sans-serif;font-weight:300;color:var(--ink);background:var(--w);line-height:1.8;-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+#veins{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.4}
+header,main,footer{position:relative;z-index:1}
+header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 4vw;background:rgba(255,255,255,.93);border-bottom:2px solid var(--y)}
+.logo{font-weight:700;letter-spacing:.04em;text-decoration:none}
+nav{display:flex;gap:22px;align-items:center;font-size:13px;letter-spacing:.12em}
+nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--y)}
+.lang button{font:inherit;font-size:12px;background:none;border:1px solid var(--y);padding:2px 8px;margin-left:4px;cursor:pointer;color:var(--ink)}
+.lang button.on{background:var(--y)}
+section{padding:90px 4vw}
+h2{font-size:13px;letter-spacing:.3em;font-weight:700;margin-bottom:40px;display:flex;align-items:center;gap:14px}
+h2::after{content:"";height:2px;width:60px;background:var(--y)}
+/* hero */
+#home{min-height:calc(100vh - 54px);display:grid;grid-template-columns:1.05fr .95fr;gap:4vw;align-items:center;padding-top:40px;padding-bottom:40px}
+.name{font-size:clamp(56px,10vw,150px);font-weight:700;line-height:1.05;letter-spacing:-.02em}
+.name.en{font-size:clamp(28px,4.6vw,66px);font-weight:300;letter-spacing:.02em;margin-top:8px;color:var(--y);-webkit-text-stroke:0}
+.name span{display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.3,1);will-change:transform}
+.name span.sp{width:.3em}
+.tag{margin-top:26px;font-size:15px;max-width:28em}
+.fields{margin-top:12px;font-size:12px;letter-spacing:.25em;color:var(--mute)}
+.hint{margin-top:30px;font-size:11px;letter-spacing:.2em;color:var(--mute)}
+.hero-img{cursor:pointer;justify-self:center;max-width:100%}
+.hero-img img{max-height:82vh;width:auto;margin:auto;box-shadow:0 18px 50px rgba(120,90,0,.25)}
+/* works */
+#works{background:var(--y3)}
+.big{max-width:640px;margin:0 auto 90px;text-align:center}
+.big img,.fig img{width:100%;cursor:pointer;box-shadow:0 10px 30px rgba(120,90,0,.18)}
+figcaption{font-size:13px;margin-top:12px;color:var(--mute)}
+figcaption b{display:block;color:var(--ink);font-weight:400;font-size:14px}
+.series{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-bottom:90px}
+.pair{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:40px;align-items:start}
+.sub{font-size:12px;letter-spacing:.25em;color:var(--mute);margin:0 0 20px}
+.vid{position:relative;aspect-ratio:16/9;background:#000;width:100%}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.views img{cursor:default;box-shadow:none}.views{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start;margin-top:90px}
+/* about */
+.about{display:grid;grid-template-columns:1fr 1.6fr;gap:5vw}
+.note{font-size:15px;max-width:40em;white-space:pre-line}
+.about h3{font-size:12px;letter-spacing:.25em;margin:0 0 10px;font-weight:700}
+.about p,.about li{font-size:14px}
+.about ul{list-style:none}
+.press a{display:block;padding:8px 0;border-bottom:1px solid var(--y);text-decoration:none;font-size:14px}
+.press a:hover{background:var(--y2)}
+#exhibitions{background:var(--y3)}
+.row{display:grid;grid-template-columns:70px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid rgba(242,184,0,.5);font-size:15px;max-width:760px}
+.row i{font-style:normal;color:var(--y);font-weight:700}
+.th{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.th img{width:min(340px,47%);height:auto;cursor:default}
+.grp{font-size:12px;letter-spacing:.25em;color:var(--mute);margin:36px 0 6px}
+.grp:first-of-type{margin-top:0}
+#contact a{font-size:clamp(18px,3vw,32px);text-decoration:none;border-bottom:3px solid var(--y);word-break:break-all}
+footer{padding:30px 4vw;font-size:12px;color:var(--mute);border-top:2px solid var(--y)}
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:50;background:rgba(255,255,255,.98);display:none;grid-template-columns:1.4fr 1fr;gap:3vw;align-items:center;padding:4vw}
+#lb.open{display:grid}
+#lb .im{height:100%;min-height:0;display:flex;align-items:center;justify-content:center}
+#lb img{max-width:100%;max-height:88vh;width:auto;height:auto}
+#lb h3{font-size:22px;font-weight:700;margin-bottom:14px}
+#lb dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:14px}
+#lb dt{color:var(--mute);font-size:12px;letter-spacing:.15em;padding-top:2px}
+#lb button{position:absolute;background:var(--y);border:0;width:42px;height:42px;font-size:20px;cursor:pointer;color:var(--ink)}
+#lb .x{top:14px;right:14px}#lb .pv{left:14px;bottom:14px}#lb .nx{left:64px;bottom:14px}
+@media(max-width:900px){
+ nav a{display:none}
+ section{padding:64px 5vw}
+ #home{grid-template-columns:1fr;min-height:0}
+ .hero-img img{max-height:70vh}
+ .series{grid-template-columns:repeat(2,1fr);gap:14px}
+ .pair,.about{grid-template-columns:1fr}
+ .views{grid-template-columns:1fr}
+ #lb{grid-template-columns:1fr;grid-template-rows:1fr auto;overflow:auto;padding:60px 5vw 70px;align-items:start}
+ #lb img{max-height:56vh}
+}
+@media(prefers-reduced-motion:reduce){#veins{display:none}.name span{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="veins"></canvas>
+<header>
+<a class="logo" href="#home">KIM HYOUNSEO</a>
+<nav>
+<a href="#home" data-k="n_home"></a><a href="#works" data-k="n_works"></a><a href="#about" data-k="n_about"></a><a href="#exhibitions" data-k="n_exh"></a><a href="#contact" data-k="n_contact"></a>
+<span class="lang"><button data-l="ko">KO</button><button data-l="en">EN</button><button data-l="zh">中文</button></span>
+</nav>
+</header>
+<main>
+<section id="home">
+<div>
+<div class="name" id="n1" aria-label="김현서">김현서</div>
+<div class="name en" id="n2" aria-label="Kim Hyounseo">Kim Hyounseo</div>
+<p class="tag" data-k="tag"></p>
+<p class="fields" data-k="fields"></p>
+</div>
+<div class="hero-img" data-open="0"><img src="01.jpg" alt="균심화생인귀본환부"></div>
+</section>
+
+<section id="works">
+<h2 data-k="n_works"></h2>
+<figure class="big fig" id="w0"></figure>
+<p class="sub">RE- SERIES</p>
+<div class="series" id="ser"></div>
+<div class="pair">
+<figure class="fig" id="w5"></figure>
+<div><p class="sub" data-k="video"></p>
+<div class="vid"><iframe src="https://www.youtube.com/embed/gPtruyHsnGY" title="김현서 video" loading="lazy" allow="accelerometer;encrypted-media;picture-in-picture" allowfullscreen></iframe></div>
+<figcaption><b data-k="vt"></b><span data-k="vm"></span></figcaption></div>
+</div>
+<p class="sub" data-k="views" style="margin-top:90px"></p><div class="views" id="views" style="margin-top:0"></div>
+</section>
+
+<section id="about">
+<h2 data-k="n_about"></h2>
+<div class="about">
+<div>
+<h3 data-k="h_topic"></h3><p data-k="topic" style="margin-bottom:28px"></p>
+<h3 data-k="h_edu"></h3><p data-k="edu" style="margin-bottom:28px"></p>
+<h3>PRESS</h3>
+<div class="press"><a href="https://www.sisunnews.co.kr/news/articleView.html?idxno=250515" target="_blank" rel="noopener">sisunnews.co.kr ↗</a><a href="https://www.m-joongang.com/news/articleView.html?idxno=403385" target="_blank" rel="noopener">m-joongang.com ↗</a></div>
+</div>
+<div><h3 data-k="h_note"></h3><p class="note" data-k="note"></p></div>
+</div>
+</section>
+
+<section id="exhibitions">
+<h2 data-k="n_exh"></h2>
+<div id="exl"></div>
+</section>
+
+<section id="contact">
+<h2 data-k="n_contact"></h2>
+<a href="mailto:areyouknowme3914@naver.com">areyouknowme3914@naver.com</a>
+</section>
+</main>
+<footer>© 2026 Kim Hyounseo</footer>
+
+<div id="lb" role="dialog" aria-modal="true">
+<button class="x" aria-label="close">×</button>
+<div class="im"><img alt=""></div>
+<div><h3></h3><dl></dl></div>
+<button class="pv" aria-label="prev">←</button><button class="nx" aria-label="next">→</button>
+</div>
+
+<script>
+/* ===== 텍스트 (KO / EN / ZH) ===== */
+const T={
+ko:{n_home:'HOME',n_works:'WORKS',n_about:'ABOUT',n_exh:'EXHIBITIONS',n_contact:'CONTACT',
+ tag:'녹아내린 몸이 다시 나로 태어나는, 생명의 순환을 그립니다.',fields:'회화 / 설치 / 영상',hint:'마우스를 글자 위로 가져가 보세요 · 작품을 눌러 보세요',
+ video:'VIDEO',vt:'-, 2026',vm:'혼합매체, 싱글 채널 비디오, 컬러, 01′09″, 가변크기',views:'전시 전경',
+ h_topic:'작업 주제',topic:'소멸이 아닌 재조립, 타자화되지 않은 온전한 나로 회귀하는 영속적 순환.',h_edu:'학력',edu:'상명대학교 조형예술학전공 학사 (2027 졸업 예정)',h_note:'작가노트',
+ note:'빈부나 선악, 미추를 막론하고 모든 인간의 최후는 죽음, 즉 부패를 통한 소멸로 귀결된다. 나는 인간의 최후가 죽음과 부패, 그리고 완전한 소멸이라는 점에 의문을 던지며 그 결말을 바꾸고자 한다. 죽음 뒤의 신체가 부패하여 사라지는 대신, 외부로 손실되거나 다른 물질과 섞이지 않은 채 오롯이 나라는 존재 그대로 다시 재조립되는 장면을 상상했다. 번데기라는 제한된 고치 안에서 자신을 녹여 나비로 재탄생하는 애벌레의 생물학적 변태 과정처럼 말이다.\n\n작품 속 장면들은 닫힌 공간 안에서 신체와 장기가 스스로 녹아내리는 액체화의 순간들이다. 이는 소멸의 흔적이 아닌, 타자화되지 않은 오롯한 나로서 다시 태어나기 위한, 영속적인 순환의 시작을 표현하였다.',
+ solo:'개인전',group:'단체전',
+ m1:'장지에 채색',m2:'장지에 분채',series:'Re-시리즈',untitled:'무제',
+ t_title:'제목',t_mat:'재료',t_size:'크기',t_year:'연도',
+ v1:'Re-(), 스페이스큐, 서울, 2026 — 전시 전경',v2:'파동잔향, 스페이스 제로, 서울, 2025 — 전시 전경',v3:'Re-(), 스페이스큐, 서울, 2026 — 전시 전경'},
+en:{n_home:'HOME',n_works:'WORKS',n_about:'ABOUT',n_exh:'EXHIBITIONS',n_contact:'CONTACT',
+ tag:'Paintings of a melting body reborn as itself — a perpetual cycle of life.',fields:'Painting / Installation / Video',hint:'Move your cursor over the name · Click an artwork',
+ video:'VIDEO',vt:'-, 2026',vm:'Mixed media, single-channel video, color, 1′09″, dimensions variable',views:'INSTALLATION VIEWS',
+ h_topic:'Theme',topic:'Not extinction but reassembly — a perpetual cycle of returning to a whole self that has not been turned into an "other."',h_edu:'Education',edu:'B.A. in Fine Arts (Plastic Arts), Sangmyung University (expected 2027)',h_note:'Artist Statement',
+ note:'Regardless of wealth or poverty, good or evil, beauty or ugliness, the end of every human being comes down to death — extinction through decay. I question this ending and wish to change it. I imagined that, instead of the body vanishing in decay after death, it would be reassembled as exactly myself, without being lost to the outside or mixed with any other matter — like a caterpillar that melts itself inside the confined cocoon of a chrysalis and is reborn as a butterfly.\n\nThe scenes in my work are moments of liquefaction, in which body and organs melt away by themselves within a closed space. They are not traces of extinction but the beginning of a perpetual cycle: being reborn as a whole self, one that has not been turned into an "other."',
+ solo:'Solo Exhibition',group:'Group Exhibitions',
+ m1:'Color on jangji (Korean paper)',m2:'Pigment (bunchae) on jangji (Korean paper)',series:'Re- Series',untitled:'Untitled',
+ t_title:'Title',t_mat:'Medium',t_size:'Size',t_year:'Year',
+ v1:'Re-(), Space Q, Seoul, 2026 — installation view',v2:'Wave Reverberation, Space Zero, Seoul, 2025 — installation view',v3:'Re-(), Space Q, Seoul, 2026 — installation view'},
+zh:{n_home:'HOME',n_works:'WORKS',n_about:'ABOUT',n_exh:'EXHIBITIONS',n_contact:'CONTACT',
+ tag:'描绘身体溶解、重生为自我的生命循环。',fields:'绘画 / 装置 / 影像',hint:'把鼠标移到名字上 · 点击作品查看详情',
+ video:'VIDEO',vt:'-，2026',vm:'综合材料，单频道影像，彩色，1′09″，尺寸可变',views:'展览现场',
+ h_topic:'创作主题',topic:'并非消亡，而是重组——回归未被“他者化”的完整自我的永续循环。',h_edu:'学历',edu:'祥明大学 造型艺术学专业 学士（预计2027年毕业）',h_note:'艺术家自述',
+ note:'无论贫富、善恶、美丑，人类的最终归宿都是死亡，即通过腐败走向消亡。我对“人的终点只是死亡、腐败与彻底消失”这一点提出质疑，并希望改写这一结局。我想象：身体在死后不再腐败消失，而是不流失于外部、也不与其他物质混合，以完整的“我”重新组装——就像幼虫在蛹这一有限的茧中溶解自身、化为蝴蝶的生物学蜕变过程。\n\n作品中的场景，是在封闭空间里身体与脏器自行溶解成液体的瞬间。它们不是消亡的痕迹，而是为了作为未被“他者化”的完整的我而重生、永续循环的开端。',
+ solo:'个展',group:'联展',
+ m1:'壮纸（韩纸）设色',m2:'壮纸（韩纸）粉彩',series:'Re-系列',untitled:'无题',
+ t_title:'作品名',t_mat:'材料',t_size:'尺寸',t_year:'年份',
+ v1:'Re-()，Space Q，首尔，2026 — 展览现场',v2:'波动余响，Space Zero，首尔，2025 — 展览现场',v3:'Re-()，Space Q，首尔，2026 — 展览现场'}
+};
+/* 작품 데이터: 새 작품의 제목/재료/크기/연도는 아래에서 수정하세요 */
+const W=[
+ {f:'01.jpg',title:'균심화생인귀본환부',m:'m1',s:'53.0 × 40.9 cm',y:2026},
+ {f:'02.jpg',n:1,m:'m2',s:'41 × 53 cm',y:2026},
+ {f:'03.jpg',n:2,m:'m2',s:'41 × 53 cm',y:2026},
+ {f:'04.jpg',n:3,m:'m2',s:'41 × 53 cm',y:2026},
+ {f:'05.jpg',n:4,m:'m2',s:'41 × 53 cm',y:2026},
+ {f:'06.jpg',title:{ko:'새로운',en:'Saeroun (New)',zh:'新的'},m:'m2',s:'50 × 75.5 cm',y:2026}
+];
+const V=[{f:'07.jpg',c:'v1'},{f:'08.jpg',c:'v2'},{f:'09.jpg',c:'v3'}];
+const EX={solo:[['2026','Re-()','Re-()','Re-()','스페이스큐, 서울','Space Q, Seoul','Space Q，首尔',[0,2]]],
+ group:[['2026','비정형 프로토콜','Informal Protocol','非定型协议','의왕스마트시티 퀀텀, 의왕','Uiwang Smart City Quantum, Uiwang','义王智慧城市 Quantum，义王'],
+ ['2026','한국화 단체전','Korean Painting Group Show','韩国画联展','스페이스제로, 서울','Space Zero, Seoul','Space Zero，首尔'],
+ ['2025','판화 단체전','Printmaking Group Show','版画联展','상명대학교, 서울','Sangmyung University, Seoul','祥明大学，首尔'],
+ ['2025','파동잔향','Wave Reverberation','波动余响','스페이스 제로, 서울','Space Zero, Seoul','Space Zero，首尔',[1]],
+ ['2025','OUR COLOUR','OUR COLOUR','OUR COLOUR','스페이스 제로, 서울','Space Zero, Seoul','Space Zero，首尔'],
+ ['2024','실재와 환상 사이','Between Reality and Fantasy','真实与幻想之间','상명대학교, 서울','Sangmyung University, Seoul','祥明大学，首尔']]};
+
+let L=localStorage.getItem('lang')||'ko';
+const $=s=>document.querySelector(s);
+const tt=w=>w.n?T[L].series+' '+w.n:typeof w.title==='object'?w.title[L]:w.title;
+function fig(w,i){return `<img src="${w.f}" alt="${tt(w)}" data-open="${i}"><figcaption><b>${tt(w)}</b>${[T[L][w.m],w.s,w.y].filter(Boolean).join(' · ')}</figcaption>`}
+function render(){
+ document.documentElement.lang=L;
+ document.querySelectorAll('[data-k]').forEach(e=>e.textContent=T[L][e.dataset.k]);
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+ $('#w0').innerHTML=fig(W[0],0);
+ $('#ser').innerHTML=[1,2,3,4].map(i=>`<figure class="fig">${fig(W[i],i)}</figure>`).join('');
+ $('#w5').innerHTML=fig(W[5],5);
+ $('#views').innerHTML=V.map((v,i)=>`<figure class="fig"><img src="${v.f}" alt=""><figcaption>${T[L][v.c]}</figcaption></figure>`).join('');
+ const ci=L==='ko'?[1,4]:L==='en'?[2,5]:[3,6];
+ const row=a=>`<div class="row"><i>${a[0]}</i><div>${a[ci[0]]}<br><small style="color:var(--mute)">${a[ci[1]]}</small>${a[7]?`<div class="th">${a[7].map(k=>`<img src="${V[k].f}" alt="">`).join('')}</div>`:''}</div></div>`;
+ $('#exl').innerHTML=`<p class="grp">${T[L].solo.toUpperCase()}</p>${EX.solo.map(row).join('')}<p class="grp">${T[L].group.toUpperCase()}</p>${EX.group.map(row).join('')}`;
+ if(lbOpen>=0)openLB(lbOpen);
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('lang',L)}catch(e){}render()});
+
+/* ===== 라이트박스 ===== */
+const ALL=[...W];let lbOpen=-1;
+function openLB(i){
+ lbOpen=(i+ALL.length)%ALL.length;const w=ALL[lbOpen],lb=$('#lb');
+ lb.querySelector('img').src=w.f;
+ let h,d='';
+ if(w.c){h=T[L][w.c];}
+ else{h=tt(w);const r=[['t_mat',T[L][w.m]],['t_size',w.s],['t_year',w.y]];d=r.filter(x=>x[1]).map(x=>`<dt>${T[L][x[0]]}</dt><dd>${x[1]}</dd>`).join('');}
+ lb.querySelector('h3').textContent=h;lb.querySelector('dl').innerHTML=d;
+ lb.classList.add('open');document.body.style.overflow='hidden';
+}
+function closeLB(){lbOpen=-1;$('#lb').classList.remove('open');document.body.style.overflow=''}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-open]');if(t)openLB(+t.dataset.open)});
+$('#lb .x').onclick=closeLB;$('#lb .pv').onclick=()=>openLB(lbOpen-1);$('#lb .nx').onclick=()=>openLB(lbOpen+1);
+document.addEventListener('keydown',e=>{if(lbOpen<0)return;if(e.key==='Escape')closeLB();if(e.key==='ArrowLeft')openLB(lbOpen-1);if(e.key==='ArrowRight')openLB(lbOpen+1)});
+render();
+
+/* ===== 이름 글자가 마우스를 피해 도망가는 효과 ===== */
+const letters=[];
+['#n1','#n2'].forEach(s=>{const el=$(s),txt=el.textContent;el.textContent='';
+ [...txt].forEach(c=>{const sp=document.createElement('span');sp.textContent=c===' '?'\u00a0':c;if(c===' ')sp.className='sp';el.appendChild(sp);letters.push(sp)})});
+function flee(x,y){const R=150;letters.forEach(sp=>{const r=sp.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=cx-x,dy=cy-y,d=Math.hypot(dx,dy);
+ if(d<R&&d>0){const f=(1-d/R)*70;sp.style.transform=`translate(${dx/d*f}px,${dy/d*f}px) rotate(${dx/d*f*.3}deg)`}else sp.style.transform=''})}
+const reset=()=>letters.forEach(sp=>sp.style.transform='');
+addEventListener('pointermove',e=>flee(e.clientX,e.clientY));
+addEventListener('pointerleave',reset);
+addEventListener('touchend',()=>setTimeout(reset,500));
+
+/* ===== 핏줄 효과: 가늘고 연하게, 금방 사라짐 / 작품(WORKS) 구간에서는 나타나지 않음 ===== */
+const cv=$('#veins'),cx=cv.getContext('2d');let vs=[],run=false,lx=0,ly=0,ls=0;
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
+function inWorks(){const r=$('#works').getBoundingClientRect();return r.top<innerHeight&&r.bottom>0}
+function grow(x,y,a,n,w){const p=[[x,y]];for(let i=0;i<n;i++){a+=(Math.random()-.5)*.9;x+=Math.cos(a)*9;y+=Math.sin(a)*9;p.push([x,y]);
+ if(Math.random()<.06&&w>.6)grow(x,y,a+(Math.random()<.5?.8:-.8),Math.min(8,n-i-4>6?n-i-4:0),w*.6)}
+ if(p.length>2)vs.push({p,w,l:1})}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);
+ vs=vs.filter(v=>v.l>0);
+ vs.forEach(v=>{cx.beginPath();v.p.forEach((q,i)=>i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]));
+  cx.strokeStyle=`rgba(200,16,46,${v.l})`;cx.lineWidth=v.w;cx.stroke();v.l-=.02});
+ if(vs.length)requestAnimationFrame(loop);else run=false}
+function kick(){if(!run){run=true;requestAnimationFrame(loop)}}
+addEventListener('pointermove',e=>{if(e.target.closest&&e.target.closest('#works'))return;if(Math.hypot(e.clientX-lx,e.clientY-ly)>100){lx=e.clientX;ly=e.clientY;grow(lx,ly,Math.random()*6.28,10,1.2);kick()}});
+addEventListener('scroll',()=>{if(inWorks())return;const n=Date.now();if(n-ls>500){ls=n;grow(Math.random()*innerWidth,Math.random()<.5?0:innerHeight,Math.random()*6.28,10,1.2);kick()}},{passive:true});
+</script>
+</body>
+</html>
